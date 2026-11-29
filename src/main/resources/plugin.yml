@@ -1,0 +1,16 @@
+name: MeloniteSMP
+version: 1.0.0
+main: ee.melonite.smp.MeloniteSMP
+api-version: '1.21'
+author: bsus7474-source
+description: Core economy, bounties and PvP progression for Melonite SMP.
+commands:
+  balance: {aliases: [bal, money], description: Check your balance}
+  pay: {description: Pay another player}
+  bounty: {description: Place or view player bounties}
+  stats: {description: View PvP statistics}
+  melonite: {aliases: [msmp], description: Melonite SMP help and admin tools}
+permissions:
+  melonite.admin: {default: op}
+  melonite.bounty: {default: true}
+  melonite.economy: {default: true}
