@@ -1,4 +1,3 @@
-# Melonite SMP core settings
 economy:
   starting-balance: 250.0
   kill-reward: 35.0
@@ -6,6 +5,14 @@ economy:
   maximum-bounty: 1000000.0
 homes:
   max-per-player: 1
+hotbar:
+  enabled: true
+scoreboard:
+  enabled: true
+rtp:
+  world: world
+  radius: 10000
+  cooldown-seconds: 60
 pvp:
   track-kills: true
   track-deaths: true
