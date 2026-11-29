@@ -1,23 +1,25 @@
 name: MeloniteSMP
-version: 1.1.0
+version: 1.2.0
 main: ee.melonite.smp.MeloniteSMP
 api-version: '26.3'
 author: bsus7474-source
-description: Melonite SMP survival economy, bounties, homes, warps and PvP core.
+description: Melonite survival SMP core
 commands:
-  balance: {aliases: [bal, money], description: Check your balance}
-  pay: {description: Pay another player}
-  bounty: {description: Place or view player bounties}
-  stats: {description: View PvP statistics}
-  melonite: {aliases: [msmp], description: Melonite SMP help and admin tools}
-  sethome: {description: Set your home}
-  home: {description: Teleport to your home}
-  spawn: {description: Teleport to spawn}
-  setspawn: {description: Set server spawn}
-  setwarp: {description: Create a public warp}
-  warp: {description: Teleport to a public warp}
-  warps: {description: List public warps}
-  shop: {description: Open the Melonite market}
+  balance: {aliases: [bal, money], description: Check balance}
+  pay: {description: Pay a player}
+  bounty: {description: Player bounties}
+  stats: {description: Player statistics}
+  profile: {aliases: [whoami], description: Open your player profile}
+  rtp: {aliases: [wild], description: Random teleport}
+  melonite: {aliases: [msmp], description: Server help/admin}
+  sethome: {description: Set home}
+  home: {description: Teleport home}
+  spawn: {description: Teleport spawn}
+  setspawn: {description: Set spawn}
+  setwarp: {description: Create warp}
+  warp: {description: Teleport warp}
+  warps: {description: List warps}
+  shop: {description: Open market}
 permissions:
   melonite.admin: {default: op}
   melonite.bounty: {default: true}
