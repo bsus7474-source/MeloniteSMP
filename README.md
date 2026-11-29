@@ -1,50 +1,57 @@
 # Melonite SMP
 
-A semi-vanilla survival PvP SMP core for Paper 26.3.
+A semi-vanilla survival PvP SMP core targeting Paper 26.3 / Java 25.
 
-## Plugin features in v1.1.0
+## Integrated core (development build 1.2)
 
-- Persistent UUID-based player balances and configurable starting money
-- /balance, /bal and /money
-- /pay player amount
-- /bounty player amount and /bounty top
-- PvP kill/death tracking, K/D and configurable kill rewards
-- Bounty payout to the player who eliminates the target
-- /stats [player]
+- UUID-based persistent profiles and economy data
+- /balance, /pay, /bounty, /bounty top and /stats
+- Kill/death tracking, bounty rewards and configurable kill rewards
+- /profile GUI
+- /rtp and /wild with cooldown, configurable world and radius
+- First-join spawn routing (when a server spawn has been set)
+- Configurable starter hotbar compass (RTP), nether star (profile) and slimeball (spawn)
+- Sidebar scoreboard with online count, balance, kills, deaths and world
 - /sethome and /home
 - /setspawn and /spawn
-- Admin-created public warps: /setwarp, /warp and /warps
-- In-game market GUI: /shop (iron, golden apples, ender pearls and diamonds)
-- YAML persistence, configuration and admin reload
+- /setwarp, /warp and /warps
+- /shop GUI
+- YAML persistence
+
+## Anti-cheat: Melonite Sentinel deployment plan
+
+Do not rely on a home-built detector alone. For production, evaluate and install a reputable, actively maintained Paper-compatible anti-cheat such as GrimAC, then test its configuration on a staging server before enforcement. Keep server software and anti-cheat updated.
+
+Recommended layered safeguards:
+- Anti-cheat alerts and review before automatic punishments; tune thresholds to reduce false positives.
+- Staff-only alerts, evidence logs, and escalating review/punishment workflow.
+- Paper's built-in exploit protections and current recommended settings.
+- Rate-limit sensitive actions, monitor abnormal packet/interactions and economy changes, and use CoreProtect for block/inventory investigations where supported.
+- Backups, rollback, permissions least-privilege, whitelist during testing, and regularly review alerts.
+- Never promise zero bypasses; detection must be maintained and tested as cheats evolve.
+
+GrimAC is a separate plugin and is not bundled into this plugin JAR. Check its official releases/documentation and version compatibility for your Paper build.
 
 ## Build
 
-Requires Java 25 and Maven. Run:
-
+Requires Java 25 and Maven:
 ```bash
 mvn -B clean package
 ```
-
-The JAR is `target/MeloniteSMP-1.1.0.jar`. GitHub Actions builds it automatically on pushes to main; download the `MeloniteSMP-plugin` artifact from the latest successful run in the Actions tab.
+The intended output is `target/MeloniteSMP-1.1.0.jar` (the artifact filename may need adjustment to match the current project version). GitHub Actions is configured to build the plugin; download an artifact only from a successful run.
 
 ## Install on Falix
 
-1. Confirm the Falix server is actually running Paper 26.3 and Java 25.
-2. Stop the server and back up your world and plugins folder.
-3. Upload only `MeloniteSMP-1.1.0.jar` into `plugins/`.
-4. Start once to generate the plugin data folder, then check the console.
-5. Test commands on a staging world before opening the server.
+1. Confirm Paper 26.3 and Java 25 are available.
+2. Stop the server and back up your world and plugin files.
+3. Upload the plugin JAR to `plugins/`.
+4. Install and configure a compatible anti-cheat separately.
+5. Start and inspect logs, then test in a staging world before production.
 
-## Planned / separate systems
+## Still not implemented in this core
 
-This plugin is an initial integrated core, not a finished DonutSMP-scale network. The following planned features are not included in this JAR yet: auction house, player-owned shops, player trading GUI, crates, custom loot tables, supply drops, KOTH, treasure hunts, dungeons, combat tagging and combat-log punishment, player warps with ownership, Discord integration, voting, anti-cheat, rollback, staff dashboard and a full custom spawn world. Some are better handled by established server plugins.
-
-Recommended separate plugins to evaluate for your exact Paper build: LuckPerms, Vault, EssentialsX, CoreProtect, WorldGuard, GrimAC, DiscordSRV, TAB, AuctionHouse, PlayerWarps, BetterRTP and a voting plugin. Check compatibility before installing; avoid duplicate economy or teleport systems.
+Auction house, player-owned shops, player trading GUI, crates, custom loot tables, supply drops, KOTH, treasure hunts, dungeons, combat-tag/combat-log punishment, player warp ownership, Discord integration, voting, custom spawn world generation, and a complete custom anti-cheat module are not implemented here. Use maintained companion plugins where appropriate and test compatibility to avoid duplicated systems.
 
 ## Map
 
-A playable world map is a separate Minecraft world folder or schematic, not something produced by this plugin JAR. Decide whether you want a custom playable spawn world (plaza, market, crates, PvP arena, portals) or a live browser map such as BlueMap. The world format and installation steps differ.
-
-## Important compatibility note
-
-The Maven build currently targets the Paper API artifact `26.3-R0.1-SNAPSHOT` and Java 25. PaperSpigot is commonly referred to as Paper; confirm the exact Falix software/version and check the GitHub Actions build result before installing. Never overwrite your live world without a backup.
+A playable spawn map is a world folder or schematic, not generated by this plugin. A separate world-build/export step is required.
