@@ -4,7 +4,8 @@ economy:
   kill-reward: 35.0
   minimum-bounty: 100.0
   maximum-bounty: 1000000.0
-# Keep the server fair: this plugin does not grant paid combat advantages.
+homes:
+  max-per-player: 1
 pvp:
   track-kills: true
   track-deaths: true
