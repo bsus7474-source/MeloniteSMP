@@ -17,6 +17,7 @@ commands:
   setwarp: {description: Create a public warp}
   warp: {description: Teleport to a public warp}
   warps: {description: List public warps}
+  shop: {description: Open the Melonite market}
 permissions:
   melonite.admin: {default: op}
   melonite.bounty: {default: true}
