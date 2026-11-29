@@ -1,0 +1,10 @@
+# Melonite SMP core settings
+economy:
+  starting-balance: 250.0
+  kill-reward: 35.0
+  minimum-bounty: 100.0
+  maximum-bounty: 1000000.0
+# Keep the server fair: this plugin does not grant paid combat advantages.
+pvp:
+  track-kills: true
+  track-deaths: true
