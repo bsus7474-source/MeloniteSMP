@@ -1,54 +1,50 @@
 # Melonite SMP
 
-A semi-vanilla survival PvP SMP foundation for Paper. The goal is player freedom: build hidden bases, mine, trade, fight, hunt bounties and grow an economy.
+A semi-vanilla survival PvP SMP core for Paper 26.3.
 
-## Included in this repository
+## Plugin features in v1.1.0
 
-### MeloniteSMP Paper plugin (Java 21 / Paper 1.21.4 API)
-- Persistent player balances stored by UUID in `plugins/MeloniteSMP/players.yml`
-- Starting balance ($250) and configurable kill rewards
-- Player-to-player payments: `/pay <player> <amount>`
-- Balance lookup: `/balance`, `/bal`, `/money`
-- Player bounty placement: `/bounty <player> <amount>`
-- Top active bounty listing: `/bounty top`
+- Persistent UUID-based player balances and configurable starting money
+- /balance, /bal and /money
+- /pay player amount
+- /bounty player amount and /bounty top
+- PvP kill/death tracking, K/D and configurable kill rewards
 - Bounty payout to the player who eliminates the target
-- PvP kill/death tracking and K/D stats: `/stats [player]`
-- Admin reload command: `/melonite reload`
-- Basic permission nodes: `melonite.admin`, `melonite.bounty`, `melonite.economy`
-
-### Server design checklist
-The following are planned server systems and configuration/integration targets, not all implemented by this core plugin yet:
-- Survival world, Nether and End; wilderness PvP; protected spawn
-- Player shops, auction house, trading and player warps
-- Supply drops, KOTH, treasure hunts, events and leaderboards
-- Custom loot, crates, cosmetics and seasonal rewards
-- Combat tagging/logging protection, anti-cheat and grief rollback
-- Discord integration, voting, ranks and moderation tools
-
-Recommended Paper plugins to add separately after checking compatibility with your exact server version: LuckPerms, Vault, EssentialsX, CoreProtect, WorldGuard, GrimAC, DiscordSRV, TAB, AuctionHouse, PlayerWarps, BetterRTP and a voting plugin. Avoid installing multiple plugins that duplicate the same feature.
+- /stats [player]
+- /sethome and /home
+- /setspawn and /spawn
+- Admin-created public warps: /setwarp, /warp and /warps
+- In-game market GUI: /shop (iron, golden apples, ender pearls and diamonds)
+- YAML persistence, configuration and admin reload
 
 ## Build
 
-Requires Java 21 and Maven:
+Requires Java 25 and Maven. Run:
 
 ```bash
-mvn clean package
+mvn -B clean package
 ```
 
-The plugin JAR is written to `target/MeloniteSMP-1.0.0.jar`.
-
-GitHub Actions also builds the JAR on pushes to `main`. Open the repository's **Actions** tab, open the latest successful **Build Melonite SMP** run, and download the `MeloniteSMP-plugin` artifact.
+The JAR is `target/MeloniteSMP-1.1.0.jar`. GitHub Actions builds it automatically on pushes to main; download the `MeloniteSMP-plugin` artifact from the latest successful run in the Actions tab.
 
 ## Install on Falix
 
-1. Stop the server.
-2. Upload `MeloniteSMP-1.0.0.jar` into `plugins/` using the Falix file manager.
-3. Start the server once to generate the plugin config and data folder.
-4. Stop the server before editing `plugins/MeloniteSMP/config.yml`.
-5. Restart and check the console for `Melonite SMP core enabled.`
+1. Confirm the Falix server is actually running Paper 26.3 and Java 25.
+2. Stop the server and back up your world and plugins folder.
+3. Upload only `MeloniteSMP-1.1.0.jar` into `plugins/`.
+4. Start once to generate the plugin data folder, then check the console.
+5. Test commands on a staging world before opening the server.
 
-Do not upload the source folder or ZIP as the plugin. The server needs the compiled `.jar` file in its `plugins` directory.
+## Planned / separate systems
 
-## Important
+This plugin is an initial integrated core, not a finished DonutSMP-scale network. The following planned features are not included in this JAR yet: auction house, player-owned shops, player trading GUI, crates, custom loot tables, supply drops, KOTH, treasure hunts, dungeons, combat tagging and combat-log punishment, player warps with ownership, Discord integration, voting, anti-cheat, rollback, staff dashboard and a full custom spawn world. Some are better handled by established server plugins.
 
-This is the initial core foundation, not a finished DonutSMP-scale network. Test on a separate world before production. Back up the world and plugin data before updates. The current build targets Paper 1.21.4 and Java 21; confirm your Falix server version matches before installing.
+Recommended separate plugins to evaluate for your exact Paper build: LuckPerms, Vault, EssentialsX, CoreProtect, WorldGuard, GrimAC, DiscordSRV, TAB, AuctionHouse, PlayerWarps, BetterRTP and a voting plugin. Check compatibility before installing; avoid duplicate economy or teleport systems.
+
+## Map
+
+A playable world map is a separate Minecraft world folder or schematic, not something produced by this plugin JAR. Decide whether you want a custom playable spawn world (plaza, market, crates, PvP arena, portals) or a live browser map such as BlueMap. The world format and installation steps differ.
+
+## Important compatibility note
+
+The Maven build currently targets the Paper API artifact `26.3-R0.1-SNAPSHOT` and Java 25. PaperSpigot is commonly referred to as Paper; confirm the exact Falix software/version and check the GitHub Actions build result before installing. Never overwrite your live world without a backup.
